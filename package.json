@@ -1,0 +1,71 @@
+{
+  "name": "@use-tusk/opencode-fence",
+  "version": "0.1.0",
+  "description": "OpenCode plugin that routes bash tool invocations through Fence for command-policy enforcement.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./factory": {
+      "types": "./dist/factory.d.ts",
+      "import": "./dist/factory.js"
+    },
+    "./errors": {
+      "types": "./dist/errors.d.ts",
+      "import": "./dist/errors.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "biome check src",
+    "lint:fix": "biome check --write src",
+    "format": "biome format --write src",
+    "prepublishOnly": "npm run lint && npm run typecheck && npm test && npm run build"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "fence",
+    "sandbox",
+    "security"
+  ],
+  "author": "Tusk",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/Use-Tusk/opencode-fence",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Use-Tusk/opencode-fence.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Use-Tusk/opencode-fence/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "peerDependencies": {
+    "@opencode-ai/plugin": ">=1.14.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.0.0",
+    "@opencode-ai/plugin": "^1.14.28",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0"
+  }
+}
