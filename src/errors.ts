@@ -4,7 +4,7 @@
 // "cannot be invoked without 'new'" or worse, run as a malformed Plugin.
 //
 // Local plugin shims that need to catch this error type should import it
-// from `@use-tusk/opencode-fence/errors`.
+// from `@fencesandbox/opencode-fence/errors`.
 
 export type { FenceHookRequest, FenceHookResponse } from "./fence-runner.js";
 export { FenceRunnerError } from "./fence-runner.js";

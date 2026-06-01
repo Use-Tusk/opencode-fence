@@ -1,6 +1,6 @@
 # Fence Sandbox Plugin for OpenCode
 
-OpenCode plugin that routes the `bash` tool through [Fence](https://github.com/Use-Tusk/fence)'s pre-tool-use hook for command-policy enforcement.
+OpenCode plugin that routes the `bash` tool through [Fence](https://github.com/fencesandbox/fence)'s pre-tool-use hook for command-policy enforcement.
 
 Fence is a lightweight, container-free process sandbox for running commands with network, filesystem, and command policies.
 
@@ -23,13 +23,16 @@ Fence's command policy is enforced at two points:
 
 Runtime exec on macOS, and Linux without `runtimeExecPolicy: "argv"`, only handles single-token denies (e.g. `sudo`). Multi-token rules like `gh repo create`, `git push`, and `npm publish` are preflight-only — so when OpenCode spawns one of those after Fence has already preflighted `opencode`, the deny rule does not fire.
 
-This plugin closes that gap by re-running preflight on every shell invocation OpenCode's agent issues, before the command runs. See Fence's [Enforcement Across Child Processes](https://github.com/Use-Tusk/fence/blob/main/docs/configuration.md#enforcement-across-child-processes) for the full model.
+This plugin closes that gap by re-running preflight on every shell invocation OpenCode's agent issues, before the command runs. See Fence's [Enforcement Across Child Processes](https://github.com/fencesandbox/fence/blob/main/docs/configuration.md#enforcement-across-child-processes) for the full model.
 
 ## Installation
 
+> [!NOTE]
+> This package moved from `@use-tusk/opencode-fence` to `@fencesandbox/opencode-fence`. If you installed the old package manually, remove it from your OpenCode config and use the new package name below.
+
 ### Prerequisite
 
-Install [Fence](https://github.com/Use-Tusk/fence) and confirm it's on your `PATH`:
+Install [Fence](https://github.com/fencesandbox/fence) and confirm it's on your `PATH`:
 
 ```bash
 fence --version
@@ -45,7 +48,7 @@ The easiest way is to let Fence install it for you:
 fence hooks install --opencode
 ```
 
-This adds `@use-tusk/opencode-fence` to your `~/.config/opencode/opencode.json` (or `opencode.jsonc` if you use that). See [`fence hooks install --opencode`](https://github.com/Use-Tusk/fence/blob/main/docs/agents.md#hooks) for details and flags (e.g. `--file` to target a project-local config).
+This adds `@fencesandbox/opencode-fence` to your `~/.config/opencode/opencode.json` (or `opencode.jsonc` if you use that). See [`fence hooks install --opencode`](https://github.com/fencesandbox/fence/blob/main/docs/agents.md#hooks) for details and flags (e.g. `--file` to target a project-local config).
 
 If you'd rather edit the config file by hand:
 
@@ -53,7 +56,7 @@ If you'd rather edit the config file by hand:
 // ~/.config/opencode/opencode.json
 {
   "$schema": "https://opencode.ai/config.json",
-  "plugin": ["@use-tusk/opencode-fence"]
+  "plugin": ["@fencesandbox/opencode-fence"]
 }
 ```
 
@@ -61,13 +64,13 @@ OpenCode installs the package via Bun and loads the plugin automatically on next
 
 ## Configuration
 
-The package's default export is a `Plugin` configured with sensible defaults — it is what gets loaded when you list `@use-tusk/opencode-fence` in opencode.json's `plugin` array.
+The package's default export is a `Plugin` configured with sensible defaults — it is what gets loaded when you list `@fencesandbox/opencode-fence` in opencode.json's `plugin` array.
 
 To customize behavior (custom fence binary, pinned settings file, or template), import the factory from the `/factory` sub-path and construct the plugin yourself in a local plugin shim:
 
 ```ts
 // ~/.config/opencode/plugins/fence.ts
-import { createFencePlugin } from "@use-tusk/opencode-fence/factory";
+import { createFencePlugin } from "@fencesandbox/opencode-fence/factory";
 
 export const Fence = createFencePlugin({
   // Pin a specific config file (mutually exclusive with `template`).
@@ -85,7 +88,7 @@ export const Fence = createFencePlugin({
 });
 ```
 
-If you use the local-shim form, **remove `@use-tusk/opencode-fence` from opencode.json's `plugin` array** to avoid registering the plugin twice. The shim file is auto-loaded by OpenCode; the array entry would also load the no-options version.
+If you use the local-shim form, **remove `@fencesandbox/opencode-fence` from opencode.json's `plugin` array** to avoid registering the plugin twice. The shim file is auto-loaded by OpenCode; the array entry would also load the no-options version.
 
 The factory and the supporting types live on a sub-path so they don't appear in the main entry's exports — OpenCode's plugin loader iterates every export of a package's entry module and tries to register each one as a plugin, so anything other than the `Plugin` itself must live elsewhere.
 

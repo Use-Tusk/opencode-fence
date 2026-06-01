@@ -7,12 +7,12 @@ Thanks for your interest in contributing! This guide covers local development, t
 ### Prerequisites
 
 - Node.js 20 or newer (CI runs against 20 and 22).
-- A local [Fence](https://github.com/Use-Tusk/fence) build on your `PATH`. The plugin spawns `fence --opencode-pre-tool-use` on each `bash` tool call, so an out-of-date or missing fence binary will surface as a runner error.
+- A local [Fence](https://github.com/fencesandbox/fence) build on your `PATH`. The plugin spawns `fence --opencode-pre-tool-use` on each `bash` tool call, so an out-of-date or missing fence binary will surface as a runner error.
 
 ### First-time setup
 
 ```bash
-git clone https://github.com/Use-Tusk/opencode-fence.git
+git clone https://github.com/fencesandbox/opencode-fence.git
 cd opencode-fence
 npm install
 ```
@@ -61,7 +61,7 @@ Once the package is on npm, you can write a local plugin shim that consumes the 
 
 ```ts
 // ~/.config/opencode/plugins/fence.ts
-import { createFencePlugin } from "@use-tusk/opencode-fence/factory";
+import { createFencePlugin } from "@fencesandbox/opencode-fence/factory";
 
 export const Fence = createFencePlugin({
   fenceBinary: "/Users/me/go/bin/fence",
@@ -69,7 +69,7 @@ export const Fence = createFencePlugin({
 });
 ```
 
-You'll need a `package.json` in `~/.config/opencode/` with `@use-tusk/opencode-fence` as a dependency for OpenCode/Bun to resolve the import.
+You'll need a `package.json` in `~/.config/opencode/` with `@fencesandbox/opencode-fence` as a dependency for OpenCode/Bun to resolve the import.
 
 ### 3. Tarball install
 
@@ -77,13 +77,13 @@ Useful for verifying the published package contents look right before actually p
 
 ```bash
 npm pack
-# produces use-tusk-opencode-fence-X.Y.Z.tgz
+# produces fencesandbox-opencode-fence-X.Y.Z.tgz
 
 cd ~/.config/opencode
-npm install /path/to/opencode-fence/use-tusk-opencode-fence-X.Y.Z.tgz
+npm install /path/to/opencode-fence/fencesandbox-opencode-fence-X.Y.Z.tgz
 ```
 
-OpenCode's `plugin: ["@use-tusk/opencode-fence"]` then resolves to the tarball-installed copy.
+OpenCode's `plugin: ["@fencesandbox/opencode-fence"]` then resolves to the tarball-installed copy.
 
 ## Headless verification
 
@@ -120,7 +120,7 @@ The publish workflow then runs `npm publish` from a fresh checkout. Don't `npm p
 ### Prerequisites for releasing
 
 - `gh` CLI authenticated (`gh auth status`).
-- `NPM_TOKEN` secret set in the GitHub repo settings, with publish rights for `@use-tusk/opencode-fence`.
+- `NPM_TOKEN` secret set in the GitHub repo settings, with publish rights for `@fencesandbox/opencode-fence`.
 - You have push access to `main` and tag-creation rights.
 
 ### If a release fails mid-flight

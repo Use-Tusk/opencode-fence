@@ -1,5 +1,5 @@
 {
-  "name": "@use-tusk/opencode-fence",
+  "name": "@fencesandbox/opencode-fence",
   "version": "0.1.0",
   "description": "OpenCode plugin that routes bash tool invocations through Fence for command-policy enforcement.",
   "type": "module",
@@ -45,15 +45,15 @@
     "sandbox",
     "security"
   ],
-  "author": "Tusk",
+  "author": "Fence Sandbox",
   "license": "Apache-2.0",
-  "homepage": "https://github.com/Use-Tusk/opencode-fence",
+  "homepage": "https://github.com/fencesandbox/opencode-fence",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Use-Tusk/opencode-fence.git"
+    "url": "git+https://github.com/fencesandbox/opencode-fence.git"
   },
   "bugs": {
-    "url": "https://github.com/Use-Tusk/opencode-fence/issues"
+    "url": "https://github.com/fencesandbox/opencode-fence/issues"
   },
   "engines": {
     "node": ">=18"

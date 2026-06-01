@@ -32,7 +32,7 @@ export interface FencePluginOptions {
  * through Fence's pre-tool-use hook, configured with the supplied options.
  *
  * Most users should NOT call this directly. The default export of
- * `@use-tusk/opencode-fence` is already a `Plugin` with sensible defaults
+ * `@fencesandbox/opencode-fence` is already a `Plugin` with sensible defaults
  * suitable for the `plugin: [...]` array in opencode.json. Use this factory
  * only when you need to override one of the FencePluginOptions (e.g. pinning
  * a specific Fence settings file or template), and write a local plugin shim
@@ -43,7 +43,7 @@ export interface FencePluginOptions {
  * If the entry point exported a factory, OpenCode would call it as
  * `factory(input)` instead of `factory(options)`, silently producing a
  * malformed Plugin instance. Keeping the factory in a sub-path
- * (`@use-tusk/opencode-fence/factory`) ensures it is never accidentally
+ * (`@fencesandbox/opencode-fence/factory`) ensures it is never accidentally
  * iterated by the loader.
  *
  * Behavior of the returned Plugin:
@@ -61,7 +61,7 @@ export interface FencePluginOptions {
  *
  * Limitation: OpenCode's plugin lifecycle does not currently fire
  * `tool.execute.before` for user-typed `!`-prefixed commands. Those bypass
- * this plugin. See https://github.com/Use-Tusk/opencode-fence#limitations.
+ * this plugin. See https://github.com/fencesandbox/opencode-fence#limitations.
  */
 export const createFencePlugin = (options: FencePluginOptions = {}): Plugin => {
   return async () => {

@@ -117,7 +117,7 @@ export function runFence(
     const code = (result.error as NodeJS.ErrnoException).code;
     if (code === "ENOENT") {
       throw new FenceRunnerError(
-        `Could not find the \`${fenceBinary}\` executable on PATH. Install Fence (https://github.com/Use-Tusk/fence) or set fenceBinary in plugin options.`,
+        `Could not find the \`${fenceBinary}\` executable on PATH. Install Fence (https://github.com/fencesandbox/fence) or set fenceBinary in plugin options.`,
         result.error,
       );
     }

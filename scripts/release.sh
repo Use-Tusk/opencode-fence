@@ -1,5 +1,5 @@
 #!/bin/bash
-# Cut a new release of @use-tusk/opencode-fence.
+# Cut a new release of @fencesandbox/opencode-fence.
 #
 # Usage:
 #   ./scripts/release.sh [patch|minor|major] [--skip-checks]
@@ -160,6 +160,6 @@ gh release create "$NEW_TAG" --generate-notes
 
 echo ""
 echo "Release $NEW_TAG created successfully."
-echo "  Actions:  https://github.com/Use-Tusk/opencode-fence/actions"
-echo "  Release:  https://github.com/Use-Tusk/opencode-fence/releases/tag/$NEW_TAG"
-echo "  npm (after publish): https://www.npmjs.com/package/@use-tusk/opencode-fence/v/$NEW_VERSION"
+echo "  Actions:  https://github.com/fencesandbox/opencode-fence/actions"
+echo "  Release:  https://github.com/fencesandbox/opencode-fence/releases/tag/$NEW_TAG"
+echo "  npm (after publish): https://www.npmjs.com/package/@fencesandbox/opencode-fence/v/$NEW_VERSION"
